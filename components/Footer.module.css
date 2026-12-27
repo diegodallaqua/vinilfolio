@@ -1,7 +1,8 @@
 .footer {
   display: grid;
   gap: var(--space-4);
-  padding-block: var(--space-7) var(--space-8);
+  /* Embaixo, o espaço da barra de música. */
+  padding-block: var(--space-7) calc(var(--space-8) + var(--player));
   color: var(--ink-2);
   font-size: var(--fs-small);
 }

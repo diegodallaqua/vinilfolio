@@ -32,6 +32,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // No canto padrão, o indicador de desenvolvimento cobriria o disco da barra de música.
+  devIndicators: { position: 'top-left' },
+  // As músicas são listadas no build (lib/songs.ts) e servidas como arquivos estáticos.
+  // Sem isto, todas iriam também dentro da função de servidor de cada página.
+  outputFileTracingExcludes: { '/*': ['public/songs/**'] },
   experimental: {
     // Dois layouts raiz (pt e en): o 404 global não depende de nenhum deles.
     globalNotFound: true,

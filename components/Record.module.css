@@ -129,7 +129,12 @@
   /* Furo central, anel do selo, reflexo parado e os sulcos. */
   background:
     radial-gradient(circle, var(--ground) 0 1.4%, transparent 1.6%),
-    radial-gradient(circle, transparent 0 35.4%, rgba(255, 255, 255, 0.06) 35.6% 36.2%, transparent 36.4%),
+    radial-gradient(
+      circle,
+      transparent 0 35.4%,
+      rgba(255, 255, 255, 0.06) 35.6% max(36.2%, 35.6% + 1px),
+      transparent max(36.4%, 35.8% + 1px)
+    ),
     conic-gradient(
       from 24deg,
       transparent 0deg,
@@ -157,8 +162,10 @@
   animation: spin 3.6s linear infinite paused;
 }
 
+/* O disco gira ao passar o mouse e enquanto a barra de música toca. */
 .record:hover .spin,
-.record:focus-within .spin {
+.record:focus-within .spin,
+:global(body:has([data-player='playing'])) .spin {
   animation-play-state: running;
 }
 
@@ -168,7 +175,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   /* Furo no meio do selo. */
-  background: radial-gradient(circle, var(--ground) 0 4.2%, transparent 4.6%), var(--seal);
+  background: radial-gradient(circle, var(--ground) 0 max(4.2%, 1px), transparent max(4.6%, 1.5px)), var(--seal);
   color: var(--on-red);
   text-align: center;
 }
@@ -178,7 +185,7 @@
   position: absolute;
   top: 50%;
   right: 13%;
-  font-size: clamp(1rem, 4.4cqi, 2.75rem);
+  font-size: var(--letter, clamp(1rem, 4.4cqi, 2.75rem));
   font-weight: 700;
   line-height: 1;
   transform: translateY(-52%);

@@ -44,6 +44,8 @@
 
   --page: 1280px;
   --gutter: 16px;
+  /* Altura da barra de música, presa ao pé da janela. */
+  --player: 72px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-turn: cubic-bezier(0.65, 0, 0.35, 1);
@@ -94,6 +96,13 @@
   }
 }
 
+/* Com altura de sobra, a barra de música cresce, e o disco dela também. */
+@media (min-width: 720px) and (min-height: 680px) {
+  :root {
+    --player: 84px;
+  }
+}
+
 @media (min-width: 1080px) {
   :root {
     --gutter: 48px;
@@ -115,7 +124,10 @@ html {
   text-size-adjust: 100%;
   background: var(--ground);
   scrollbar-color: var(--rule-2) var(--ground);
-  scroll-padding-top: var(--space-6);
+  /* Embaixo, a barra de música: o foco do teclado nunca para atrás dela. */
+  scroll-padding-block: var(--space-6) calc(var(--player) + var(--space-7));
+  /* Com o do body, impede que os discos em movimento alarguem a página no celular e desloquem a barra. */
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: no-preference) {
