@@ -59,6 +59,31 @@ export function LinkedInIcon() {
   )
 }
 
+export function PlayIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" {...stroke} fill="currentColor">
+      <path d="M8.5 6v12l10-6Z" />
+    </svg>
+  )
+}
+
+export function PauseIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" {...stroke} fill="currentColor">
+      <path d="M8 6.5h1.5v11H8ZM14.5 6.5H16v11h-1.5Z" />
+    </svg>
+  )
+}
+
+/** Próxima música ou, com `back`, a anterior. */
+export function SkipIcon({ back = false }: { back?: boolean }) {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" {...stroke} fill="currentColor">
+      {back ? <path d="M17.5 6.5v11l-8-5.5ZM6.5 6.5v11" /> : <path d="M6.5 6.5v11l8-5.5ZM17.5 6.5v11" />}
+    </svg>
+  )
+}
+
 /** Três pontos vermelhos: a assinatura de cada capa, o único ornamento do site. */
 export function Dots({ className = '' }: { className?: string }) {
   return (

@@ -1,0 +1,209 @@
+/*
+ * Faixa da cor da mesa presa ao pé da janela, com a régua das seções em cima: a
+ * página passa por baixo dela. Dentro, a música é uma linha das listas do site:
+ * o disco, o nome, os botões no fim e uma linha fina embaixo.
+ */
+.player {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: grid;
+  grid-template: 1fr auto / auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'record text keys'
+    'record seek seek';
+  align-content: end;
+  align-items: end;
+  /* O nome da música fica no meio, entre a régua e a linha fina. */
+  gap: calc((var(--player) - 56px) / 2) var(--space-3);
+  height: var(--player);
+  padding-block: 10px;
+  background:
+    linear-gradient(var(--ink) 0 0) top center / calc(100% - 2 * var(--gutter)) 1.5px no-repeat,
+    var(--ground);
+}
+
+/* ---------- Disco ---------- */
+
+/* O disco do topo da página em miniatura: a capa ocupa a altura da faixa, menos a folga. */
+.player .record {
+  --reach: 1.5;
+  --letter: 7cqi;
+  grid-area: record;
+  width: calc(var(--reach) * (var(--player) - 20px));
+}
+
+/* Os três pontos que assinam toda capa, aqui com 4px: em pixels inteiros, ficam redondos. */
+.dots {
+  position: absolute;
+  right: 9cqi;
+  bottom: 9cqi;
+  gap: 3px;
+  font-size: calc(4px / 0.7);
+}
+
+/* ---------- Música ---------- */
+
+.text {
+  grid-area: text;
+  min-width: 0;
+}
+
+.title,
+.artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.artist,
+.time {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: 1.3;
+}
+
+.time {
+  display: none;
+  grid-area: time;
+}
+
+/*
+ * A linha embaixo da faixa também é a posição na música: a tinta cobre o que já
+ * tocou, e o ponto vermelho marca o agora. A área de clique passa 12px da linha.
+ */
+.seek {
+  grid-area: seek;
+  width: 100%;
+  height: 25.5px;
+  margin: -12px 0;
+  appearance: none;
+  background:
+    linear-gradient(var(--ink) 0 0) left / var(--played) 1.5px no-repeat,
+    linear-gradient(var(--rule-2) 0 0) center / 100% 1.5px no-repeat;
+  cursor: pointer;
+}
+
+/* Antes do primeiro play não há posição a marcar. */
+.seek[max='0'] {
+  --dot: transparent;
+}
+
+/* O foco contorna o ponto, não a linha inteira. */
+.seek:focus-visible {
+  --focus: var(--red);
+  outline: none;
+}
+
+.seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dot, var(--seal));
+  outline: 2px solid var(--focus, transparent);
+  outline-offset: 3px;
+}
+
+.seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dot, var(--seal));
+  outline: 2px solid var(--focus, transparent);
+  outline-offset: 3px;
+}
+
+/* ---------- Botões ---------- */
+
+/* No celular, só o play tem o círculo, e a folga dos outros dois fica para fora: sobra espaço para o nome. */
+.keys {
+  grid-area: keys;
+  display: flex;
+  margin-inline: calc(-1 * var(--space-3));
+}
+
+.keys button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.keys button[data-tone='solid'] {
+  width: 44px;
+  background: var(--ink);
+  color: var(--ground);
+}
+
+@media (min-width: 720px) {
+  .player {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'record text time keys'
+      'record seek seek keys';
+    column-gap: var(--space-5);
+  }
+
+  /* Com espaço, o disco sai mais e mostra o selo inteiro. */
+  .player .record {
+    --reach: 1.7;
+  }
+
+  .title {
+    font-size: 1.125rem;
+  }
+
+  .time {
+    display: block;
+  }
+
+  .keys {
+    align-self: center;
+    gap: var(--space-2);
+    margin-inline: 0;
+  }
+
+  .keys button {
+    width: 44px;
+    border-color: var(--ink);
+  }
+}
+
+/* No toque, o :hover ficaria preso ao último botão usado. */
+@media (hover: hover) {
+  .keys button:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .keys button[data-tone='solid']:hover {
+    border-color: var(--seal);
+    background: var(--seal);
+    color: var(--on-red);
+  }
+}
+
+@media print, (scripting: none) {
+  .player {
+    display: none;
+  }
+}
