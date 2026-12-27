@@ -157,6 +157,29 @@
   .hero .record {
     --reach: 1.5;
     /* A capa inteira cabe na primeira tela de um notebook. */
-    max-width: calc((100svh - 150px) * 1.5);
+    max-width: calc((100svh - 150px - var(--player)) * 1.5);
+  }
+}
+
+/* Em notebooks de tela baixa, a coluna aperta para os botões caberem acima da barra de música. */
+@media (min-width: 1080px) and (max-height: 740px) {
+  .hero {
+    padding-top: 0;
+  }
+
+  .bio {
+    margin-top: var(--space-2);
+  }
+
+  .tracksTitle {
+    margin-top: 0;
+  }
+
+  .track {
+    padding-block: var(--space-2);
+  }
+
+  .actions {
+    margin-top: var(--space-3);
   }
 }

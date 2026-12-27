@@ -162,8 +162,10 @@
   animation: spin 3.6s linear infinite paused;
 }
 
+/* O disco gira ao passar o mouse e enquanto a barra de música toca. */
 .record:hover .spin,
-.record:focus-within .spin {
+.record:focus-within .spin,
+:global(body:has([data-player='playing'])) .spin {
   animation-play-state: running;
 }
 
