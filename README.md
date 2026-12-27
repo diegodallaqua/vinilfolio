@@ -32,9 +32,9 @@ Cada idioma tem o próprio layout raiz (`app/(pt)` e `app/(en)`), com o `lang` c
 
 - `app/`: rotas. Cada arquivo de página só escolhe o idioma e chama a vista correspondente.
 - `views/`: as três páginas (início, projetos, projeto), iguais nos dois idiomas.
-- `components/`: o disco (`Record`), as capas, as seções da home e as peças de página de projeto.
+- `components/`: o disco (`Record`), as capas, as seções da home, as peças de página de projeto e a barra de música (`Player`).
 - `content/`: todo o texto e os dados do site (veja abaixo).
-- `lib/`: rotas e âncoras de cada idioma (`i18n.ts`), metadados (`metadata.ts`, `pages.ts`), imagens Open Graph (`og.tsx`), tema (`theme.ts`) e fontes (`fonts.ts`).
+- `lib/`: rotas e âncoras de cada idioma (`i18n.ts`), metadados (`metadata.ts`, `pages.ts`), imagens Open Graph (`og.tsx`), tema (`theme.ts`), fontes (`fonts.ts`) e lista de músicas (`songs.ts`).
 
 ## Onde editar o conteúdo
 
@@ -61,6 +61,15 @@ Para marcar uma etapa que ainda não foi escrita, use `text: null`: ela aparece 
   },
 },
 ```
+
+### Barra de música
+
+A barra no pé da janela toca os arquivos de `public/songs`, na ordem dos nomes. Para trocar as músicas, troque os arquivos: não há lista para editar. Valem `.mp3`, `.m4a`, `.aac`, `.ogg`, `.opus`, `.flac` e `.wav`; com a pasta vazia, a barra não aparece.
+
+- O nome do arquivo é o que a barra mostra: `Título.mp3` ou `Artista - Título.mp3`. Um número na frente (`01 - Artista - Título.mp3`) só define a ordem.
+- Nenhuma música é baixada antes do primeiro play.
+- A música continua ao navegar entre as páginas, mas para ao trocar de idioma, que recarrega o site.
+- Os arquivos ficam públicos, no site e no repositório: use só músicas que você pode distribuir.
 
 ### Marca da capa
 
@@ -108,7 +117,7 @@ O seletor Lado A ⇄ Lado B vira todos os discos da seção ao mesmo tempo e tro
 
 ### Movimento
 
-- No carregamento, o disco do topo da página desliza para fora da capa. Ao passar o mouse, o disco gira. Ao trocar de lado, a capa e o disco trocam de posição: o disco passa por trás da capa e sai pelo lado oposto, já virado no selo B (no Lado A ele sai pela direita; no Lado B, pela esquerda; nas linhas espelhadas, o inverso).
+- No carregamento, o disco do topo da página desliza para fora da capa. Ao passar o mouse, o disco gira; enquanto a barra de música toca, todos giram. Ao trocar de lado, a capa e o disco trocam de posição: o disco passa por trás da capa e sai pelo lado oposto, já virado no selo B (no Lado A ele sai pela direita; no Lado B, pela esquerda; nas linhas espelhadas, o inverso).
 - Ao rolar, os blocos abaixo da dobra sobem e aparecem quando entram na tela, e os discos da discografia saem da capa junto com a linha. Para animar um novo bloco, marque o elemento com o atributo `data-reveal`; o script fica em `components/ScrollReveal.tsx`.
 - Sem JavaScript, na impressão ou com `prefers-reduced-motion: reduce`, nada fica escondido e nenhuma animação roda: a página aparece completa.
 
