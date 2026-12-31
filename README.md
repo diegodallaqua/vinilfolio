@@ -95,7 +95,7 @@ As capturas ficam no encarte da página de cada projeto, em cor. A primeira capt
 },
 ```
 
-As capturas do Pontuo vieram dos testes de navegador do próprio repositório (`pontuo/.artifacts`), com dados de teste.
+As capturas do Pontuo vieram dos testes de navegador do próprio repositório (`pontuo/.artifacts`), com dados de teste. As do Contracapa mostram contas fictícias: três são imagens do README dele (`contracapa/docs/images`), e a da discussão foi feita na estante de demonstração do site publicado.
 
 ### Amostras de API
 
@@ -139,6 +139,7 @@ Build de produção local (`next start`), emulação padrão do Lighthouse 12:
 |---|---|---|
 | `/` | 95 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | `/projetos` | 97 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| `/projetos/contracapa` | 95 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | `/projetos/pontuo` | 96 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | `/projetos/rede-campo-online` | 97 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | `/en` | 96 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
