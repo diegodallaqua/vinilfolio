@@ -161,8 +161,8 @@
   }
 }
 
-/* Em notebooks de tela baixa, a coluna aperta para os botões caberem acima da barra de música. */
-@media (min-width: 1080px) and (max-height: 740px) {
+/* Em notebooks, a coluna aperta para os botões caberem acima da barra de música. */
+@media (min-width: 1080px) and (max-height: 820px) {
   .hero {
     padding-top: 0;
   }
@@ -181,5 +181,23 @@
 
   .actions {
     margin-top: var(--space-3);
+  }
+}
+
+/* Nos de tela mais baixa, cada disco ocupa uma linha só. */
+@media (min-width: 1080px) and (max-height: 740px) {
+  .tracksTitle {
+    padding-block: var(--space-2);
+  }
+
+  .track {
+    grid-template-columns: 1.5em minmax(0, 1fr) auto auto;
+    grid-template-areas: 'no name stack arrow';
+    min-height: 44px;
+    padding-block: 0;
+  }
+
+  .trackNo {
+    align-self: center;
   }
 }

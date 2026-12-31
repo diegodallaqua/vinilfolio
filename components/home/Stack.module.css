@@ -43,11 +43,11 @@
 }
 
 .techHead {
-  width: 44%;
+  width: 38%;
 }
 
 .projectHead {
-  padding: var(--space-3) 2px;
+  padding: var(--space-3) 0;
   color: var(--ink-2);
   font-size: 0.75rem;
   font-weight: 600;
