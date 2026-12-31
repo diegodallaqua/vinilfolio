@@ -70,6 +70,191 @@ const gh = (repo: string) => `https://github.com/diegodallaqua/${repo}`;
 
 export const projects: Project[] = [
   {
+    slug: "contracapa",
+    name: "Contracapa",
+    liveUrl: "https://clubecontracapa.vercel.app",
+    api: {
+      title: { pt: "Discussão sem spoiler", en: "Spoiler-free discussion" },
+      code: {
+        pt: `GET /api/readings/1/comments
+Cookie: contracapa_session=<token>
+
+200 OK
+{
+  "comments": [
+    { "id": 1, "authorName": "Rafael Nogueira",
+      "isOwn": false, "page": 34, "position": 0.12891,
+      "text": "…", "createdAt": "…" }, …
+  ],                 // só até a página do leitor
+  "lockedCount": 2   // dos bloqueados, só o total
+}`,
+        en: `GET /api/readings/1/comments
+Cookie: contracapa_session=<token>
+
+200 OK
+{
+  "comments": [
+    { "id": 1, "authorName": "Rafael Nogueira",
+      "isOwn": false, "page": 34, "position": 0.12891,
+      "text": "…", "createdAt": "…" }, …
+  ],                 // only up to the current page
+  "lockedCount": 2   // locked ones are just counted
+}`,
+      },
+    },
+    kind: {
+      pt: "Clube do livro à prova de spoiler",
+      en: "Spoiler-proof book club",
+    },
+    summary: {
+      pt: "O leitor informa a página em que está e só vê os comentários feitos até ali. O restante da conversa se abre conforme a leitura avança.",
+      en: "Readers say which page they are on and only see the comments made up to that point. The rest of the conversation opens up as they read.",
+    },
+    description: {
+      pt: [
+        "No Contracapa, cada leitor monta uma estante com os livros que está lendo, registra o progresso e comenta por página. A discussão chega em tempo real, sempre limitada ao ponto da história que ele já alcançou.",
+        "Leitores e comentários são comparados pela posição no livro, não pelo número da página, então quem lê edições diferentes participa da mesma conversa. A regra fica no servidor: de um comentário bloqueado, o navegador só recebe a contagem.",
+      ],
+      en: [
+        "On Contracapa, each reader builds a shelf with the books they are reading, logs their progress and comments page by page. The discussion arrives in real time, always limited to the point of the story they have reached.",
+        "Readers and comments are matched by position in the book, not by page number, so people reading different editions share the same conversation. The rule lives on the server: for a locked comment, the browser only gets a count.",
+      ],
+    },
+    backend: {
+      title: { pt: "API REST", en: "REST API" },
+      repo: { name: "api-contracapa", url: gh("api-contracapa"), public: true },
+      stack: [
+        "Node.js 24",
+        "TypeScript",
+        "Express 5",
+        "Prisma 7",
+        "PostgreSQL",
+        "Zod",
+        "Cloudflare R2",
+        "Vitest",
+        "Supertest",
+        "GitHub Actions",
+      ],
+      highlights: {
+        pt: [
+          "Spoiler filtrado no servidor: texto, autor e página de um comentário bloqueado nunca saem da API.",
+          "Posição no livro calculada com o total de páginas da edição de cada leitor.",
+          "Tempo real com Server-Sent Events: o aviso só diz que a discussão mudou, e os comentários passam de novo pela mesma regra.",
+          "JWT em cookie HttpOnly, proteção contra CSRF, permissões por papel e limite de requisições na autenticação e no envio de capas.",
+          "Busca na Open Library e cadastro manual, com capas convertidas para WebP, sem metadados, e guardadas no Cloudflare R2.",
+          "Documentação OpenAPI gerada dos schemas do Zod que validam as requisições; mais de 160 testes, com as rotas em um PostgreSQL real.",
+        ],
+        en: [
+          "Spoilers filtered on the server: the text, author and page of a locked comment never leave the API.",
+          "Position in the book computed from the page count of each reader’s edition.",
+          "Real time over Server-Sent Events: the notice only says the discussion changed, and the comments go through the same rule again.",
+          "JWT in an HttpOnly cookie, CSRF protection, role-based permissions and rate limiting on authentication and cover uploads.",
+          "Open Library search and manual entry, with covers converted to WebP, stripped of metadata and stored on Cloudflare R2.",
+          "OpenAPI docs generated from the Zod schemas that validate requests; over 160 tests, with the routes running on a real PostgreSQL.",
+        ],
+      },
+    },
+    frontend: {
+      title: { pt: "Aplicação web", en: "Web app" },
+      repo: { name: "contracapa", url: gh("contracapa"), public: true },
+      stack: [
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "Vite",
+        "React Router",
+        "Zod",
+        "Vitest",
+        "Testing Library",
+        "MSW",
+      ],
+      highlights: {
+        pt: [
+          "Estante com o progresso de cada livro: ao arrastar o marcador até a nova página, os comentários liberados se abrem.",
+          "Discussão em tempo real, com reconexão automática e sem recarregar a página.",
+          "Busca de livros, cadastro manual com foto da capa e painel para administrar usuários, livros e comentários.",
+          "Página inicial com 30 capas ilustradas de clássicos e a história do projeto em um livro que se folheia com a rolagem.",
+          "Mais de 170 testes com Vitest e Testing Library, do componente ao fluxo completo, com a API simulada pelo MSW.",
+          "Tema claro e escuro, teclado, foco visível, áreas de toque de 44 px e movimento reduzido.",
+        ],
+        en: [
+          "A shelf with the progress of each book: drag the bookmark to a new page and the unlocked comments open up.",
+          "Real-time discussion, with automatic reconnection and no page reload.",
+          "Book search, manual entry with a cover photo, and an admin panel for users, books and comments.",
+          "A landing page with 30 illustrated covers of classics, and the project’s story in a book that turns its pages on scroll.",
+          "Over 170 tests with Vitest and Testing Library, from components to full flows, against an API mocked with MSW.",
+          "Light and dark themes, keyboard support, visible focus, 44 px touch targets and reduced motion.",
+        ],
+      },
+    },
+    shots: [
+      {
+        frame: "desktop",
+        caption: { pt: "Página inicial", en: "Home page" },
+        src: "/projects/contracapa/home-desktop.webp",
+        width: 1400,
+        height: 875,
+        alt: {
+          pt: 'Página inicial do Contracapa com o título "Converse sobre o livro sem medo da próxima página." no centro de uma parede inclinada de capas ilustradas.',
+          en: 'Contracapa home page with the headline "Converse sobre o livro sem medo da próxima página." at the center of a tilted wall of illustrated covers.',
+        },
+      },
+      {
+        frame: "mobile",
+        caption: { pt: "Estante no celular", en: "Shelf on mobile" },
+        src: "/projects/contracapa/shelf-mobile.webp",
+        width: 560,
+        height: 1212,
+        alt: {
+          pt: "Estante do Contracapa em tela de celular, com dois livros lado a lado e a barra de progresso de cada um.",
+          en: "Contracapa shelf on a phone screen, with two books side by side and a progress bar for each one.",
+        },
+      },
+      {
+        frame: "desktop",
+        caption: { pt: "Discussão do livro", en: "Book discussion" },
+        src: "/projects/contracapa/discussion-desktop.webp",
+        width: 1440,
+        height: 900,
+        alt: {
+          pt: "Página de Dom Casmurro com três comentários liberados, o marcador na página 142 e dois comentários bloqueados.",
+          en: "Dom Casmurro page with three unlocked comments, the bookmark on page 142 and two locked comments.",
+        },
+      },
+      {
+        frame: "mobile",
+        caption: {
+          pt: "Página do livro no celular",
+          en: "Book page on mobile",
+        },
+        src: "/projects/contracapa/book-mobile.webp",
+        width: 560,
+        height: 1212,
+        alt: {
+          pt: "Página de Dom Casmurro em tela de celular, com o progresso da leitura e o começo da discussão.",
+          en: "Dom Casmurro page on a phone screen, with the reading progress and the start of the discussion.",
+        },
+      },
+    ],
+    notes: {
+      pt: [
+        "A estante de demonstração abre sem criar conta. A API usa um plano gratuito, então o primeiro acesso pode demorar cerca de um minuto.",
+        "Capturas com contas e comentários fictícios.",
+        "Repositórios públicos apenas para portfólio; não é software open source.",
+      ],
+      en: [
+        "The demo shelf opens without an account. The API runs on a free plan, so the first visit may take about a minute.",
+        "Captures with fictional accounts and comments.",
+        "Repositories are public for portfolio purposes only; this is not open-source software.",
+      ],
+    },
+    mark: {
+      src: "/projects/contracapa/mark-mono.webp",
+      width: 454,
+      height: 423,
+    },
+  },
+  {
     slug: "pontuo",
     name: "Pontuo",
     liveUrl: "https://pontuo.vercel.app",
@@ -438,9 +623,11 @@ export const stackMatrix: StackGroup[] = [
     rows: [
       { name: "Java", projects: ["pontuo"] },
       { name: "Spring Boot", projects: ["pontuo"] },
-      { name: "Node.js", projects: ["rede-campo-online"] },
-      { name: "Express", projects: ["rede-campo-online"] },
+      { name: "Node.js", projects: ["contracapa", "rede-campo-online"] },
+      { name: "Express", projects: ["contracapa", "rede-campo-online"] },
+      { name: "Prisma", projects: ["contracapa"] },
       { name: "TypeORM", projects: ["rede-campo-online"] },
+      { name: "PostgreSQL", projects: ["contracapa"] },
       { name: "MariaDB / MySQL", projects: ["pontuo", "rede-campo-online"] },
       { name: "Flyway", projects: ["pontuo"] },
     ],
@@ -449,9 +636,10 @@ export const stackMatrix: StackGroup[] = [
     id: "front",
     title: { pt: "Front end", en: "Front end" },
     rows: [
-      { name: "TypeScript", projects: ["pontuo"] },
-      { name: "React", projects: ["pontuo"] },
-      { name: "Vite", projects: ["pontuo"] },
+      { name: "TypeScript", projects: ["contracapa", "pontuo"] },
+      { name: "React", projects: ["contracapa", "pontuo"] },
+      { name: "Vite", projects: ["contracapa", "pontuo"] },
+      { name: "Tailwind CSS", projects: ["contracapa"] },
       { name: "Flutter", projects: ["rede-campo-online"] },
       { name: "Dart", projects: ["rede-campo-online"] },
       { name: "MobX", projects: ["rede-campo-online"] },
@@ -461,12 +649,19 @@ export const stackMatrix: StackGroup[] = [
     id: "quality",
     title: { pt: "Qualidade e infra", en: "Quality and infra" },
     rows: [
-      { name: "JWT", projects: ["pontuo", "rede-campo-online"] },
+      { name: "JWT", projects: ["contracapa", "pontuo", "rede-campo-online"] },
       { name: "JUnit / Mockito", projects: ["pontuo"] },
-      { name: "Vitest", projects: ["pontuo"] },
+      { name: "Vitest", projects: ["contracapa", "pontuo"] },
+      { name: "Testing Library", projects: ["contracapa"] },
       { name: "Playwright", projects: ["pontuo"] },
-      { name: "GitHub Actions", projects: ["pontuo", "rede-campo-online"] },
-      { name: "Cloudflare R2", projects: ["pontuo", "rede-campo-online"] },
+      {
+        name: "GitHub Actions",
+        projects: ["contracapa", "pontuo", "rede-campo-online"],
+      },
+      {
+        name: "Cloudflare R2",
+        projects: ["contracapa", "pontuo", "rede-campo-online"],
+      },
     ],
   },
 ];
